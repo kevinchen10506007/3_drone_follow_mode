@@ -1,0 +1,15 @@
+#!/bin/bash
+PROJECT_DIR="/home/bu10agent/Documents/kvn/gazebo_ctrl/ardupilot_follow_mode"
+
+export PATH=$PATH:$HOME/ardupilot/Tools/autotest
+export PATH=/usr/lib/ccache:$PATH
+
+# 強制在背景直接啟動 ArduCopter，不嘗試開啟 xterm 視窗 (避免啟動失敗)
+export SITL_RITW_TERMINAL="bash"
+export DISPLAY=:0
+
+
+echo "啟動 Drone 1 (Leader)..."
+sim_vehicle.py -v ArduCopter -f JSON -I0 --sysid 1 --out=127.0.0.1:14562 --out=127.0.0.1:14572 -M --add-param-file="$HOME/ardupilot/Tools/autotest/default_params/gazebo-iris.parm"
+
+

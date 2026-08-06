@@ -1,0 +1,6 @@
+*.tlog
+*.tlog.raw
+*.bin
+mav*.parm
+logs/
+terrain/
